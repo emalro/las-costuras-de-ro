@@ -86,12 +86,25 @@ export function LocationMap() {
           cooperativeGestures: true,
           attributionControl: { compact: false },
           locale: {
+            "NavigationControl.ZoomIn": "Acercar",
+            "NavigationControl.ZoomOut": "Alejar",
+            "NavigationControl.ResetBearing": "Volver al norte",
+            "FullscreenControl.Enter": "Ver en pantalla completa",
+            "FullscreenControl.Exit": "Salir de pantalla completa",
+            "GeolocateControl.FindMyLocation": "Mi ubicación",
+            "GeolocateControl.LocationNotAvailable": "Ubicación no disponible",
+            "Popup.Close": "Cerrar",
             "CooperativeGesturesHandler.WindowsHelpText": "Usá Ctrl + rueda para acercar el mapa",
             "CooperativeGesturesHandler.MacHelpText": "Usá ⌘ + rueda para acercar el mapa",
             "CooperativeGesturesHandler.MobileHelpText": "Usá dos dedos para mover el mapa",
           },
         });
-        map.addControl(new maplibre.NavigationControl({ showCompass: false }));
+        // Misma disposición que Google Maps: pantalla completa arriba; ubicación, brújula y zoom abajo.
+        map.addControl(new maplibre.FullscreenControl(), "top-right");
+        map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "bottom-right");
+        map.addControl(new maplibre.GeolocateControl({}), "bottom-right");
+        // Baja un poco el marcador para que la tarjeta entre arriba.
+        map.panBy([0, -50], { duration: 0 });
 
         const pin = document.createElement("div");
         pin.className = "map-pin";
@@ -110,26 +123,22 @@ export function LocationMap() {
     };
   }, []);
 
-  if (failed) {
-    return (
-      <div className="flex h-96 items-center justify-center bg-muted">
-        <a
-          href={`https://www.openstreetmap.org/search?query=${query}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-primary underline underline-offset-4"
-        >
-          Ver la ubicación en OpenStreetMap
-        </a>
-      </div>
-    );
-  }
   return (
-    <div
-      ref={ref}
-      className="isolate h-[28rem] w-full bg-muted"
-      role="region"
-      aria-label="Mapa de ubicación"
-    />
+    <div className="isolate overflow-hidden rounded-2xl border border-border bg-muted shadow-lg">
+      {failed ? (
+        <div className="flex h-80 items-center justify-center">
+          <a
+            href={`https://www.openstreetmap.org/search?query=${query}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-primary underline underline-offset-4"
+          >
+            Ver la ubicación en OpenStreetMap
+          </a>
+        </div>
+      ) : (
+        <div ref={ref} className="h-80 w-full" role="region" aria-label="Mapa de ubicación" />
+      )}
+    </div>
   );
 }
