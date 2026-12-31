@@ -11,3 +11,10 @@ export const FACEBOOK_URL = env(import.meta.env.VITE_FACEBOOK_URL);
 export const ADDRESS = env(import.meta.env.VITE_ADDRESS);
 export const MAP_COORDS = env(import.meta.env.VITE_MAP_COORDS);
 export const CITY = "Rosario, Santa Fe, Argentina";
+
+// Horarios según la ficha de Google; si cambian allá, cambiarlos acá.
+export const HOURS = [
+  { label: "Lunes a viernes", time: "10 a 19 h", schema: "Mo-Fr 10:00-19:00" },
+  { label: "Sábado", time: "10 a 12:30 h", schema: "Sa 10:00-12:30" },
+  { label: "Domingo", time: "Cerrado", schema: "" },
+];

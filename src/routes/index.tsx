@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   Scissors,
   Heart,
-  Star,
+  Wrench,
+  Shirt,
+  Ruler,
+  Clock,
   MapPin,
   Phone,
   Instagram,
@@ -15,11 +18,15 @@ import {
   ADDRESS,
   CITY,
   FACEBOOK_URL,
+  HOURS,
   INSTAGRAM_URL,
+  MAP_COORDS,
   SITE_URL,
   WHATSAPP,
   WHATSAPP_URL,
 } from "../lib/site";
+
+const [lat, lon] = MAP_COORDS.split(",").map((n) => n.trim());
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,7 +35,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Arreglos de prendas, cambios de cierres y colocación de botones en Rosario, Santa Fe. Trabajo artesanal con dedicación y amor.",
+          "Ruedos, cambios de cierre, parches y agrandado o achique de prendas en Rosario, Santa Fe.",
       },
       {
         property: "og:title",
@@ -37,14 +44,15 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Arreglos de prendas, cambios de cierres y colocación de botones. Trabajo artesanal con dedicación y amor.",
+          "Ruedos, cambios de cierre, parches y agrandado o achique de prendas en Rosario, Santa Fe.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "es_AR" },
       ...(SITE_URL
         ? [
             { property: "og:url", content: `${SITE_URL}/` },
-            { property: "og:image", content: `${SITE_URL}${heroImg}` },
-            { name: "twitter:image", content: `${SITE_URL}${heroImg}` },
+            { property: "og:image", content: `${SITE_URL}/og.jpg` },
+            { name: "twitter:image", content: `${SITE_URL}/og.jpg` },
           ]
         : []),
       { name: "twitter:card", content: "summary_large_image" },
@@ -55,10 +63,14 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "ProfessionalService",
+          "@type": "LocalBusiness",
+          image: SITE_URL ? `${SITE_URL}/og.jpg` : undefined,
+          openingHours: HOURS.map((h) => h.schema).filter(Boolean),
+          geo:
+            lat && lon ? { "@type": "GeoCoordinates", latitude: lat, longitude: lon } : undefined,
           name: "Las Costuras de Ro",
           description:
-            "Arreglos de prendas, cambios de cierres y colocación de botones en Rosario, Santa Fe.",
+            "Ruedos, cambios de cierre, parches y agrandado o achique de prendas en Rosario, Santa Fe.",
           telephone: WHATSAPP || undefined,
           url: SITE_URL || undefined,
           address: {
@@ -130,8 +142,7 @@ function Index() {
             Arreglamos prendas para todo Rosario
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-primary-foreground/90">
-            Arreglos de prendas con dedicación, precisión y cariño. Devolvemos vida a tu ropa
-            favorita.
+            Ruedos, cambios de cierre, parches y ajustes de talle, con dedicación y cariño.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {WHATSAPP_URL && (
@@ -163,21 +174,26 @@ function Index() {
             realizamos.
           </p>
         </div>
-        <div className="grid gap-6 sm:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <ServiceCard
             icon={<Scissors className="h-7 w-7" />}
-            title="Arreglos de prendas"
-            description="Cortes, ajustes, recortes y cualquier modificación para que tu ropa te quede perfecta."
+            title="Ruedos"
+            description="Acortamos o alargamos pantalones, jeans, polleras y vestidos."
           />
           <ServiceCard
-            icon={<Star className="h-7 w-7" />}
+            icon={<Wrench className="h-7 w-7" />}
             title="Cambio de cierres"
             description="Reemplazamos cierres rotos o dañados en pantalones, camperas, vestidos y más."
           />
           <ServiceCard
-            icon={<Heart className="h-7 w-7" />}
-            title="Colocación de botones"
-            description="Botones nuevos, remaches, broches y todo tipo de herrajes para tus prendas."
+            icon={<Shirt className="h-7 w-7" />}
+            title="Parches"
+            description="Cubrimos roturas y zonas gastadas para que sigas usando tu prenda."
+          />
+          <ServiceCard
+            icon={<Ruler className="h-7 w-7" />}
+            title="Agrandado y achique"
+            description="Ajustamos el talle para que la ropa te quede cómoda."
           />
         </div>
       </section>
@@ -224,6 +240,19 @@ function Index() {
                   </div>
                 </div>
               )}
+              <div className="flex items-start gap-3">
+                <div className="mt-0.5 rounded-full bg-primary/10 p-2 text-primary">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <dl className="grid grid-cols-[auto_auto] gap-x-4">
+                  {HOURS.map((h) => (
+                    <div key={h.label} className="contents">
+                      <dt className="font-medium text-foreground">{h.label}</dt>
+                      <dd className="text-muted-foreground">{h.time}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
           {ADDRESS && <LocationMap />}

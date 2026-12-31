@@ -78,13 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Arreglos de prendas, cambios de cierres y colocación de botones en Rosario, Santa Fe.",
+          "Ruedos, cambios de cierre, parches y agrandado o achique de prendas en Rosario, Santa Fe.",
       },
       { property: "og:title", content: "Las Costuras de Ro" },
       {
         property: "og:description",
         content:
-          "Arreglos de prendas, cambios de cierres y colocación de botones en Rosario, Santa Fe.",
+          "Ruedos, cambios de cierre, parches y agrandado o achique de prendas en Rosario, Santa Fe.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Arreglos de prendas, cambios de cierres y colocación de botones en Rosario, Santa Fe.",
+          "Ruedos, cambios de cierre, parches y agrandado o achique de prendas en Rosario, Santa Fe.",
       },
     ],
     links: [
@@ -117,7 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
       <head>
         <HeadContent />
       </head>
