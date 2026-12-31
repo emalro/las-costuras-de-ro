@@ -3,6 +3,18 @@ import { ADDRESS, CITY, MAP_COORDS } from "../lib/site";
 
 const query = encodeURIComponent(`${ADDRESS}, ${CITY}`);
 
+async function findCoords(): Promise<[number, number]> {
+  const [lat, lon] = MAP_COORDS.split(",").map(parseFloat);
+  if (Number.isFinite(lat) && Number.isFinite(lon)) return [lat, lon];
+  // shortcut: geocodifica en cada visita (API pública, poco tráfico); fijar VITE_MAP_COORDS lo evita.
+  const res = await fetch(
+    `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${query}`,
+  );
+  const [hit] = await res.json();
+  if (!hit) throw new Error("Dirección no encontrada");
+  return [Number(hit.lat), Number(hit.lon)];
+}
+
 export function LocationMap() {
   const ref = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -11,9 +23,8 @@ export function LocationMap() {
     let map: import("leaflet").Map | undefined;
     let cancelled = false;
     // Leaflet usa `window`, por eso se importa solo en el navegador.
-    import("leaflet")
-      .then(({ default: L }) => {
-        const coords = MAP_COORDS.split(",").map(Number) as [number, number];
+    Promise.all([import("leaflet"), findCoords()])
+      .then(([{ default: L }, coords]) => {
         if (cancelled || !ref.current) return;
         map = L.map(ref.current, { scrollWheelZoom: false, dragging: !L.Browser.mobile }).setView(
           coords,
