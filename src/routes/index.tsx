@@ -101,7 +101,7 @@ function Index() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Escribinos por WhatsApp"
-                className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span className="hidden sm:inline">Escribinos</span>
@@ -119,7 +119,7 @@ function Index() {
             alt="Materiales de costura sobre una mesa de madera"
             className="h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-foreground/40" />
+          <div className="absolute inset-0 bg-foreground/55" />
         </div>
         <div className="relative mx-auto flex max-w-5xl flex-col items-center px-6 py-24 text-center sm:py-32">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-background/20 px-4 py-1.5 text-sm font-medium text-primary-foreground backdrop-blur-sm">
