@@ -126,7 +126,7 @@ export function LocationMap() {
   return (
     <div className="isolate overflow-hidden rounded-2xl border border-border bg-muted shadow-lg">
       {failed ? (
-        <div className="flex h-80 items-center justify-center">
+        <div className="flex h-96 lg:h-[28rem] items-center justify-center">
           <a
             href={`https://www.openstreetmap.org/search?query=${query}`}
             target="_blank"
@@ -137,7 +137,12 @@ export function LocationMap() {
           </a>
         </div>
       ) : (
-        <div ref={ref} className="h-80 w-full" role="region" aria-label="Mapa de ubicación" />
+        <div
+          ref={ref}
+          className="h-96 lg:h-[28rem] w-full"
+          role="region"
+          aria-label="Mapa de ubicación"
+        />
       )}
     </div>
   );

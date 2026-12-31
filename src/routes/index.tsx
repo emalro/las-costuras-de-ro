@@ -205,7 +205,7 @@ function Index() {
 
       {/* Location */}
       <section className="mx-auto max-w-5xl px-6 py-20">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div className="grid gap-12 lg:grid-cols-[5fr_7fr] lg:items-center">
           <div>
             <span className="text-sm font-medium uppercase tracking-widest text-primary">
               Ubicación
