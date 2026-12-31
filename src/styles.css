@@ -1,7 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "leaflet/dist/leaflet.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
 
 
 
@@ -140,37 +140,66 @@
   }
 }
 
-/* Mapa: tiles de OpenStreetMap teñidos con la paleta cálida del sitio. */
-.leaflet-container {
-  background: var(--muted);
+/* Mapa: marcador con foto y tarjeta con los colores del sitio. */
+.map-pin {
+  cursor: pointer;
+}
+/* La animación va en la imagen: MapLibre posiciona .map-pin con transform. */
+.map-pin img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  background: var(--card);
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+  animation: pin-drop 0.9s ease-out 0.3s both;
+}
+@keyframes pin-drop {
+  0% { translate: 0 -12rem; opacity: 0; }
+  55% { translate: 0 0; opacity: 1; }
+  70% { translate: 0 -1.25rem; }
+  85% { translate: 0 0; }
+  92% { translate: 0 -0.35rem; }
+  100% { translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-pin img {
+    animation: none;
+  }
+}
+.maplibregl-map {
   font-family: var(--font-sans);
 }
-.leaflet-tile-pane {
-  filter: sepia(0.45) saturate(0.8) hue-rotate(-8deg) brightness(1.02);
-}
-.leaflet-container .leaflet-control-attribution,
-.leaflet-container .leaflet-bar a {
+.maplibregl-popup-content {
   background: var(--card);
   color: var(--foreground);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
 }
-.leaflet-container .leaflet-control-attribution a {
+.maplibregl-popup-content strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--card);
+}
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--card);
+}
+.maplibregl-ctrl-attrib a {
   color: var(--primary);
 }
-/* La gota va en ::before: rotar .map-pin rotaría también la posición que le pone Leaflet. */
-.map-pin::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--primary);
-  border: 3px solid var(--primary-foreground);
-  border-radius: 50% 50% 50% 0;
-  rotate: -45deg;
-  box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+.maplibregl-popup-close-button {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  border-radius: var(--radius);
 }
-.map-pin::after {
-  content: "";
-  position: absolute;
-  inset: 11px;
-  border-radius: 50%;
-  background: var(--primary-foreground);
+.maplibregl-popup-close-button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
 }

@@ -204,8 +204,8 @@ function Index() {
       </div>
 
       {/* Location */}
-      <section className="mx-auto max-w-5xl px-6 py-20">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <section className="pt-20">
+        <div className="mx-auto max-w-5xl px-6 pb-12">
           <div>
             <span className="text-sm font-medium uppercase tracking-widest text-primary">
               Ubicación
@@ -255,8 +255,8 @@ function Index() {
               </div>
             </div>
           </div>
-          {ADDRESS && <LocationMap />}
         </div>
+        {ADDRESS && <LocationMap />}
       </section>
 
       {/* CTA Banner */}
