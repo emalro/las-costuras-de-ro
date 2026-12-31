@@ -9,7 +9,8 @@ export const WHATSAPP_URL = WHATSAPP
 export const INSTAGRAM_URL = env(import.meta.env.VITE_INSTAGRAM_URL);
 export const FACEBOOK_URL = env(import.meta.env.VITE_FACEBOOK_URL);
 export const ADDRESS = env(import.meta.env.VITE_ADDRESS);
-export const MAP_COORDS = env(import.meta.env.VITE_MAP_COORDS);
+// Por defecto, el punto de la ficha de Google Maps; si cambia la dirección, cambiar también esto.
+export const MAP_COORDS = env(import.meta.env.VITE_MAP_COORDS) || "-32.8746013,-60.6937428";
 export const CITY = "Rosario, Santa Fe, Argentina";
 
 // Horarios según la ficha de Google; si cambian allá, cambiarlos acá.
